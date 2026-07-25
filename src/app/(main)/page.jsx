@@ -27,8 +27,6 @@ export default async function HomePage() {
   const alumniCount = await getAlumniCount();
   const studentsCount = await getStudentsCount();
   
-  
-  
   // Headline numbers under the hero. Hardcoded marketing copy, not live counts.
   const STATS = [
     { icon: UserGroupIcon, value: `${alumniCount}`, label: "Alumni Worldwide" },
@@ -36,7 +34,6 @@ export default async function HomePage() {
     { icon: StudentsIcon, value: `${studentsCount}`, label: "Active Students" },
     { icon: ChartIncreaseIcon, value: "98%", label: "Placement Rate" },
   ];
-
 
   /**
  * Full-bleed campus photo with the main headline and a search form over it.
@@ -286,9 +283,6 @@ function JoinCommunitySection() {
     </section>
   );
 }
-
-
-
 
 
   return (
