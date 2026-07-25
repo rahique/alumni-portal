@@ -13,28 +13,16 @@ import { LandingFeatures } from "@/components/landing/LandingFeatures";
 import { LandingIcon } from "@/components/landing/LandingIcon";
 import { DEPARTMENTS, BATCH_YEARS } from "@/lib/constants";
 import { LANDING_IMAGES } from "@/lib/landing-assets";
-import { createClient } from "@/lib/supabase/server";
+import { getAlumniCount, getStudentsCount } from "@/lib/actions/auth";
 
+const alumniCount = await getAlumniCount();
+const studentsCount = await getStudentsCount();
 
-// Get the number of alumni
-async function getAlumniCount() {
-  const supabase = await createClient();
-  const response  = await supabase.from("profiles").select("*").eq("role", "alumni");
-  const len = response.data.length;
-  return len;
-}
-// Get the number of students
-async function getStudentsCount() {
-  const supabase = await createClient();
-  const response  = await supabase.from("profiles").select("*").eq("role", "student");
-  const len = response.data.length;
-  return len;
-}
 // Headline numbers under the hero. Hardcoded marketing copy, not live counts.
 const STATS = [
-  { icon: UserGroupIcon, value: `${await getAlumniCount()}`, label: "Alumni Worldwide" },
+  { icon: UserGroupIcon, value: `${alumniCount}`, label: "Alumni Worldwide" },
   { icon: Globe02Icon, value: "4+", label: "Countries" },
-  { icon: StudentsIcon, value: `${await getStudentsCount()}`, label: "Active Students" },
+  { icon: StudentsIcon, value: `${studentsCount}`, label: "Active Students" },
   { icon: ChartIncreaseIcon, value: "98%", label: "Placement Rate" },
 ];
 

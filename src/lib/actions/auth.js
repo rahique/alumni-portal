@@ -452,3 +452,17 @@ export async function requireRole(role) {
 
   return { user, profile };
 }
+// Get the number of alumni
+export async function getAlumniCount() {
+  const supabase = await createClient();
+  const response  = await supabase.from("profiles").select("*").eq("role", "alumni");
+  const len = response.data.length;
+  return len;
+}
+// Get the number of students
+export async function getStudentsCount() {
+  const supabase = await createClient();
+  const response  = await supabase.from("profiles").select("*").eq("role", "student");
+  const len = response.data.length;
+  return len;
+}
