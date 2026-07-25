@@ -19,19 +19,19 @@ const FEATURES = [
     icon: Calendar03Icon,
     title: "Meeting Schedule",
     desc: "Plan and join alumni meetups, reunions, webinars, and campus events all in one place.",
-    highlighted: false,
+    highlighted: true,
   },
   {
     icon: FlowConnectionIcon,
     title: "Connections",
     desc: "Build your professional network by connecting directly with fellow alumni and current students.",
-    highlighted: false,
+    highlighted: true,
   },
   {
     icon: Briefcase01Icon,
     title: "Career Advice",
     desc: "Get guidance from experienced alumni mentors and access curated resources for your career journey.",
-    highlighted: false,
+    highlighted: true,
   },
 ];
 

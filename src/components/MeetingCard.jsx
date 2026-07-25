@@ -1,6 +1,7 @@
 import { Calendar, Clock, ExternalLink } from "lucide-react";
 import { formatDate, formatTime, parseRoleCompany } from "@/lib/utils";
 import { StatusBadge } from "./StatusBadge";
+import Link from "next/link";
 
 /**
  * A row in someone's meeting list, on either dashboard.
@@ -54,15 +55,15 @@ export function MeetingCard({ meeting, viewerRole }) {
       </div>
 
       {canJoin && (
-        <a
+        <Link
           href={meeting.meeting_link}
           target="_blank"
-          rel="noopener noreferrer"
+          
           className="mt-4 inline-flex items-center gap-1 rounded-lg bg-success px-4 py-2 text-sm font-medium text-success-foreground transition hover:opacity-90"
         >
           <ExternalLink className="h-4 w-4" />
           Join Meeting
-        </a>
+        </Link>
       )}
     </article>
   );

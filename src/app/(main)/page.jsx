@@ -13,12 +13,28 @@ import { LandingFeatures } from "@/components/landing/LandingFeatures";
 import { LandingIcon } from "@/components/landing/LandingIcon";
 import { DEPARTMENTS, BATCH_YEARS } from "@/lib/constants";
 import { LANDING_IMAGES } from "@/lib/landing-assets";
+import { createClient } from "@/lib/supabase/server";
 
+
+// Get the number of alumni
+async function getAlumniCount() {
+  const supabase = await createClient();
+  const response  = await supabase.from("profiles").select("*").eq("role", "alumni");
+  const len = response.data.length;
+  return len;
+}
+// Get the number of students
+async function getStudentsCount() {
+  const supabase = await createClient();
+  const response  = await supabase.from("profiles").select("*").eq("role", "student");
+  const len = response.data.length;
+  return len;
+}
 // Headline numbers under the hero. Hardcoded marketing copy, not live counts.
 const STATS = [
-  { icon: UserGroupIcon, value: "10K+", label: "Alumni Worldwide" },
-  { icon: Globe02Icon, value: "50+", label: "Countries" },
-  { icon: StudentsIcon, value: "500+", label: "Active Students" },
+  { icon: UserGroupIcon, value: `${await getAlumniCount()}`, label: "Alumni Worldwide" },
+  { icon: Globe02Icon, value: "4+", label: "Countries" },
+  { icon: StudentsIcon, value: `${await getStudentsCount()}`, label: "Active Students" },
   { icon: ChartIncreaseIcon, value: "98%", label: "Placement Rate" },
 ];
 
@@ -28,7 +44,7 @@ const STATS = [
  * Five stacked bands: hero with a search box, the stats strip, the feature grid,
  * a nudge toward the gallery, and a signup call to action at the bottom.
  */
-export default function HomePage() {
+export default async function HomePage() {
   return (
     <div className="bg-background text-foreground">
       <HeroSection />
@@ -149,7 +165,7 @@ function HeroFilter({ name, label, allLabel, options }) {
  * every left-hand cell needs a right border and the top row a bottom one) and
  * four in a single row on desktop (dividers between, none after the last).
  */
-function StatsSection() {
+ function  StatsSection() {
   return (
     <section className="border-b border-border">
       <div className="mx-auto grid max-w-5xl grid-cols-2 lg:grid-cols-4">
