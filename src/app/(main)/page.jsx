@@ -15,16 +15,7 @@ import { DEPARTMENTS, BATCH_YEARS } from "@/lib/constants";
 import { LANDING_IMAGES } from "@/lib/landing-assets";
 import { getAlumniCount, getStudentsCount } from "@/lib/actions/auth";
 
-const alumniCount = await getAlumniCount();
-const studentsCount = await getStudentsCount();
 
-// Headline numbers under the hero. Hardcoded marketing copy, not live counts.
-const STATS = [
-  { icon: UserGroupIcon, value: `${alumniCount}`, label: "Alumni Worldwide" },
-  { icon: Globe02Icon, value: "4+", label: "Countries" },
-  { icon: StudentsIcon, value: `${studentsCount}`, label: "Active Students" },
-  { icon: ChartIncreaseIcon, value: "98%", label: "Placement Rate" },
-];
 
 /**
  * The public landing page — the first thing a visitor sees.
@@ -33,18 +24,21 @@ const STATS = [
  * a nudge toward the gallery, and a signup call to action at the bottom.
  */
 export default async function HomePage() {
-  return (
-    <div className="bg-background text-foreground">
-      <HeroSection />
-      <StatsSection />
-      <LandingFeatures />
-      <GalleryCallToAction />
-      <JoinCommunitySection />
-    </div>
-  );
-}
+  const alumniCount = await getAlumniCount();
+  const studentsCount = await getStudentsCount();
+  
+  
+  
+  // Headline numbers under the hero. Hardcoded marketing copy, not live counts.
+  const STATS = [
+    { icon: UserGroupIcon, value: `${alumniCount}`, label: "Alumni Worldwide" },
+    { icon: Globe02Icon, value: "4+", label: "Countries" },
+    { icon: StudentsIcon, value: `${studentsCount}`, label: "Active Students" },
+    { icon: ChartIncreaseIcon, value: "98%", label: "Placement Rate" },
+  ];
 
-/**
+
+  /**
  * Full-bleed campus photo with the main headline and a search form over it.
  * The form GETs to /search, so the query ends up in the URL and is shareable.
  */
@@ -292,3 +286,19 @@ function JoinCommunitySection() {
     </section>
   );
 }
+
+
+
+
+
+  return (
+    <div className="bg-background text-foreground">
+      <HeroSection />
+      <StatsSection />
+      <LandingFeatures />
+      <GalleryCallToAction />
+      <JoinCommunitySection />
+    </div>
+  );
+}
+
