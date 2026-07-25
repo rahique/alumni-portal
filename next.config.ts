@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Required for correct auth cookie behavior behind Vercel’s proxy
+  poweredByHeader: false,
 };
 
 export default nextConfig;
